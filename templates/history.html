@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <span class="logo-icon">◆</span>
+
+        Skill Gap Analyzer
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/skills">
+            Analyze Skills
+        </a>
+
+        <a href="/history"
+           class="active">
+            History
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HEADER ================= -->
+
+<section class="page-header">
+
+    <div class="hero-badge">
+
+        ✦ Your Analysis History
+
+    </div>
+
+
+    <h1>
+
+        Previous Analyses
+
+    </h1>
+
+
+    <p>
+
+        Review your previous career skill
+        gap analyses.
+
+    </p>
+
+</section>
+
+
+
+<!-- ================= HISTORY ================= -->
+
+<main class="history-container">
+
+
+{% if analyses %}
+
+
+    {% for analysis in analyses %}
+
+
+    <div class="history-card">
+
+
+        <div class="history-top">
+
+
+            <div>
+
+                <span class="history-label">
+
+                    TARGET CAREER
+
+                </span>
+
+
+                <h2>
+
+                    {{ analysis["career"] }}
+
+                </h2>
+
+
+                <p>
+
+                    {{ analysis["created_at"] }}
+
+                </p>
+
+            </div>
+
+
+            <div class="history-score">
+
+                {{ analysis["readiness"] }}%
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="history-progress">
+
+            <div
+                class="history-progress-fill"
+                style="width: {{ analysis['readiness'] }}%;">
+            </div>
+
+        </div>
+
+
+
+        <div class="history-details">
+
+
+            <div>
+
+                <strong>
+                    Skills You Have
+                </strong>
+
+                <p>
+
+                    {{ analysis["matching_skills"] or "None" }}
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Skills to Learn
+                </strong>
+
+                <p>
+
+                    {{ analysis["missing_skills"] or "None" }}
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    {% endfor %}
+
+
+{% else %}
+
+
+    <div class="empty-history">
+
+        <div class="empty-icon">
+            📊
+        </div>
+
+        <h2>
+            No analyses yet
+        </h2>
+
+        <p>
+            Complete your first skill analysis
+            to see it here.
+        </p>
+
+        <br>
+
+        <a href="/skills"
+           class="primary-button">
+
+            Start Analysis →
+
+        </a>
+
+    </div>
+
+
+{% endif %}
+
+
+</main>
+
+
+
+<footer class="footer">
+
+    <div class="footer-logo">
+
+        <span>◆</span>
+
+        Skill Gap Analyzer
+
+    </div>
+
+
+    <p>
+        Student Career Development Platform
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

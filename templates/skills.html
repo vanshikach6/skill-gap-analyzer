@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Select Your Skills</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <span class="logo-icon">◆</span>
+
+        Skill Gap Analyzer
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/skills"
+           class="active">
+            Analyze Skills
+        </a>
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/history">
+            History
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<section class="page-header">
+
+    <div class="hero-badge">
+
+        ✦ Step 1 · Build Your Profile
+
+    </div>
+
+
+    <h1>
+        Tell us about your skills
+    </h1>
+
+
+    <p>
+
+        Select all the technologies and skills
+        you currently know. We'll compare them
+        with your target career.
+
+    </p>
+
+</section>
+
+
+
+<main class="form-container">
+
+
+<form action="/analyze"
+      method="POST">
+
+
+
+<!-- PROGRAMMING -->
+
+<div class="skill-section">
+
+    <div class="section-title">
+
+        <div class="section-icon">
+            💻
+        </div>
+
+        <div>
+
+            <h2>
+                Programming
+            </h2>
+
+            <p>
+                Programming languages you know
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="Python">
+
+            <span>
+                Python
+            </span>
+
+        </label>
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="Java">
+
+            <span>
+                Java
+            </span>
+
+        </label>
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="C++">
+
+            <span>
+                C++
+            </span>
+
+        </label>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- WEB DEVELOPMENT -->
+
+<div class="skill-section">
+
+    <div class="section-title">
+
+        <div class="section-icon">
+            🌐
+        </div>
+
+        <div>
+
+            <h2>
+                Web Development
+            </h2>
+
+            <p>
+                Frontend and backend technologies
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="HTML">
+
+            <span>
+                HTML
+            </span>
+
+        </label>
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="CSS">
+
+            <span>
+                CSS
+            </span>
+
+        </label>
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="JavaScript">
+
+            <span>
+                JavaScript
+            </span>
+
+        </label>
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="React">
+
+            <span>
+                React
+            </span>
+
+        </label>
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="Node.js">
+
+            <span>
+                Node.js
+            </span>
+
+        </label>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- DATABASE -->
+
+<div class="skill-section">
+
+    <div class="section-title">
+
+        <div class="section-icon">
+            🗄️
+        </div>
+
+        <div>
+
+            <h2>
+                Database
+            </h2>
+
+            <p>
+                Database technologies
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="SQL">
+
+            <span>
+                SQL
+            </span>
+
+        </label>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- TESTING -->
+
+<div class="skill-section">
+
+    <div class="section-title">
+
+        <div class="section-icon">
+            🧪
+        </div>
+
+        <div>
+
+            <h2>
+                Software Testing
+            </h2>
+
+            <p>
+                Testing tools and methodologies
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="Manual Testing">
+
+            <span>
+                Manual Testing
+            </span>
+
+        </label>
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="Selenium">
+
+            <span>
+                Selenium
+            </span>
+
+        </label>
+
+
+        <label class="skill-option">
+
+            <input type="checkbox"
+                   name="skills"
+                   value="API Testing">
+
+            <span>
+                API Testing
+            </span>
+
+        </label>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- CAREER -->
+
+<div class="career-section">
+
+    <div class="section-title">
+
+        <div class="section-icon">
+            🎯
+        </div>
+
+        <div>
+
+            <h2>
+                What's your target career?
+            </h2>
+
+            <p>
+                Choose the role you want to prepare for
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <select name="career"
+            class="career-select">
+
+
+        <option value="Full Stack Developer">
+
+            Full Stack Developer
+
+        </option>
+
+
+        <option value="Data Analyst">
+
+            Data Analyst
+
+        </option>
+
+
+        <option value="Software Tester">
+
+            Software Tester
+
+        </option>
+
+
+    </select>
+
+</div>
+
+
+
+<div class="submit-area">
+
+    <button type="submit"
+            class="primary-button">
+
+        Analyze My Skill Gap
+
+        <span>
+            →
+        </span>
+
+    </button>
+
+</div>
+
+
+</form>
+
+</main>
+
+
+
+<footer class="footer">
+
+    <div class="footer-logo">
+
+        <span>◆</span>
+
+        Skill Gap Analyzer
+
+    </div>
+
+
+    <p>
+        Student Career Development Platform
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

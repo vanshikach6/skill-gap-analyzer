@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Skill Gap Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <span class="logo-icon">◆</span>
+
+        Skill Gap Analyzer
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/skills">
+            Analyze Skills
+        </a>
+
+        <a href="/dashboard"
+           class="active">
+            Dashboard
+        </a>
+
+        <a href="/history">
+            History
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     DASHBOARD HEADER
+===================================================== -->
+
+<section class="dashboard-header">
+
+    <div>
+
+        <div class="hero-badge">
+
+            ✦ Student Dashboard
+
+        </div>
+
+
+        <h1>
+
+            Your Career Dashboard
+
+        </h1>
+
+
+        <p>
+
+            Track your skill development and
+            monitor your career readiness.
+
+        </p>
+
+    </div>
+
+
+    <a href="/skills"
+       class="primary-button">
+
+        New Analysis →
+
+    </a>
+
+</section>
+
+
+
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
+
+<main class="dashboard-container">
+
+
+<div class="stats-grid">
+
+
+    <!-- TOTAL -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon purple">
+            📊
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                TOTAL ANALYSES
+            </span>
+
+            <h2>
+                {{ total_analyses }}
+            </h2>
+
+            <p>
+                Career assessments
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- AVERAGE -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">
+            🎯
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                AVERAGE READINESS
+            </span>
+
+            <h2>
+                {{ average_readiness }}%
+            </h2>
+
+            <p>
+                Across all analyses
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- BEST -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">
+            🏆
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                BEST SCORE
+            </span>
+
+            <h2>
+                {{ best_readiness }}%
+            </h2>
+
+            <p>
+                Your highest readiness
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CAREER -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon orange">
+            💼
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                LATEST CAREER
+            </span>
+
+
+            {% if latest_analysis %}
+
+            <h3>
+                {{ latest_analysis["career"] }}
+            </h3>
+
+            <p>
+                {{ latest_analysis["readiness"] }}% readiness
+            </p>
+
+            {% else %}
+
+            <h3>
+                No analysis
+            </h3>
+
+            <p>
+                Start your first analysis
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     CAREER PROGRESS
+===================================================== -->
+
+<section class="dashboard-section">
+
+
+    <div class="dashboard-section-header">
+
+        <div>
+
+            <h2>
+                Career Progress
+            </h2>
+
+            <p>
+                Your performance across different career paths.
+            </p>
+
+        </div>
+
+
+        <a href="/skills"
+           class="text-link">
+
+            Analyze Career →
+
+        </a>
+
+    </div>
+
+
+
+    {% if career_stats %}
+
+
+        <div class="career-progress-list">
+
+
+        {% for career in career_stats %}
+
+
+            <div class="career-progress-item">
+
+
+                <div class="career-progress-top">
+
+                    <div>
+
+                        <strong>
+                            {{ career["career"] }}
+                        </strong>
+
+                        <span>
+
+                            {{ career["attempts"] }}
+                            analysis{% if career["attempts"] != 1 %}es{% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                    <strong class="career-percentage">
+
+                        {{ career["average_readiness"] }}%
+
+                    </strong>
+
+                </div>
+
+
+                <div class="career-progress">
+
+                    <div class="career-progress-fill"
+                         style="width: {{ career['average_readiness'] }}%;">
+
+                    </div>
+
+                </div>
+
+
+                <div class="career-bottom">
+
+                    <span>
+                        Average readiness
+                    </span>
+
+                    <span>
+                        Best: {{ career["best_readiness"] }}%
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <div class="dashboard-empty">
+
+            <div class="empty-icon">
+                🎯
+            </div>
+
+            <h3>
+                No career data yet
+            </h3>
+
+            <p>
+                Complete your first analysis to
+                start tracking your progress.
+            </p>
+
+            <br>
+
+            <a href="/skills"
+               class="primary-button">
+
+                Start Analysis →
+
+            </a>
+
+        </div>
+
+
+    {% endif %}
+
+
+</section>
+
+
+
+<!-- =====================================================
+     RECENT ANALYSES
+===================================================== -->
+
+<section class="dashboard-section">
+
+
+    <div class="dashboard-section-header">
+
+        <div>
+
+            <h2>
+                Recent Analyses
+            </h2>
+
+            <p>
+                Your latest career assessments.
+            </p>
+
+        </div>
+
+
+        <a href="/history"
+           class="text-link">
+
+            View All →
+
+        </a>
+
+    </div>
+
+
+
+    {% if recent_analyses %}
+
+
+        <div class="recent-list">
+
+
+        {% for analysis in recent_analyses %}
+
+
+            <div class="recent-item">
+
+
+                <div class="recent-icon">
+                    🎯
+                </div>
+
+
+                <div class="recent-info">
+
+                    <h3>
+                        {{ analysis["career"] }}
+                    </h3>
+
+                    <p>
+                        {{ analysis["created_at"] }}
+                    </p>
+
+                </div>
+
+
+                <div class="recent-score">
+
+                    <strong>
+                        {{ analysis["readiness"] }}%
+                    </strong>
+
+                    <span>
+                        readiness
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <div class="dashboard-empty">
+
+            <div class="empty-icon">
+                📊
+            </div>
+
+            <h3>
+                No analyses yet
+            </h3>
+
+            <p>
+                Your completed analyses will
+                appear here.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+</section>
+
+
+
+<!-- =====================================================
+     QUICK ACTION
+===================================================== -->
+
+<section class="dashboard-cta">
+
+
+    <div>
+
+        <span>
+            READY TO IMPROVE?
+        </span>
+
+
+        <h2>
+            Find your next skill to learn.
+        </h2>
+
+
+        <p>
+            Run another analysis and discover
+            what you should focus on next.
+        </p>
+
+    </div>
+
+
+    <a href="/skills"
+       class="primary-button">
+
+        Analyze My Skills →
+
+    </a>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+
+        <span>◆</span>
+
+        Skill Gap Analyzer
+
+    </div>
+
+
+    <p>
+        Student Career Development Platform
+    </p>
+
+
+    <div class="footer-line"></div>
+
+
+    <small>
+        © 2026 Skill Gap Analyzer. Academic Mini Project.
+    </small>
+
+</footer>
+
+
+</body>
+
+</html>

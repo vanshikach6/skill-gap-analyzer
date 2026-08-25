@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Gap Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <span class="logo-icon">◆</span>
+
+        Skill Gap Analyzer
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/skills">
+            Analyze Again
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= RESULT HEADER ================= -->
+
+<section class="result-header">
+
+    <div class="hero-badge">
+
+        ✦ Your Analysis Is Ready
+
+    </div>
+
+
+    <h1>
+
+        Your Career Skill Analysis
+
+    </h1>
+
+
+    <p>
+
+        Target Career:
+        <strong>{{ career }}</strong>
+
+    </p>
+
+</section>
+
+
+
+<!-- ================= RESULT CONTENT ================= -->
+
+<main class="result-container">
+
+
+
+<!-- ================= SCORE ================= -->
+
+<div class="score-card">
+
+
+    <div class="score-left">
+
+        <span class="score-label">
+
+            CAREER READINESS
+
+        </span>
+
+
+        <div class="score-number">
+
+            {{ readiness }}%
+
+        </div>
+
+
+        <p>
+
+            of the required skills match
+            your current profile.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="score-circle">
+
+        <div class="circle-inner">
+
+            {{ readiness }}%
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ================= PROGRESS ================= -->
+
+<div class="result-card">
+
+
+    <div class="result-card-header">
+
+        <div>
+
+            <h2>
+                Your Readiness
+            </h2>
+
+            <p>
+                How closely your skills match
+                the selected career.
+            </p>
+
+        </div>
+
+        <strong>
+            {{ readiness }}%
+        </strong>
+
+    </div>
+
+
+    <div class="large-progress">
+
+        <div class="large-progress-fill"
+             style="width: {{ readiness }}%;">
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ================= SKILLS ================= -->
+
+<div class="result-grid">
+
+
+
+<!-- MATCHING -->
+
+<div class="result-card">
+
+    <div class="result-card-header">
+
+        <div>
+
+            <h2>
+                ✓ Skills You Have
+            </h2>
+
+            <p>
+                Skills that already match the role.
+            </p>
+
+        </div>
+
+        <span class="count-badge green">
+
+            {{ matching_skills|length }}
+
+        </span>
+
+    </div>
+
+
+
+    <div class="result-skills">
+
+
+        {% for skill in matching_skills %}
+
+        <div class="result-skill matching">
+
+            <span>
+                ✓
+            </span>
+
+            {{ skill }}
+
+        </div>
+
+        {% endfor %}
+
+
+    </div>
+
+</div>
+
+
+
+<!-- MISSING -->
+
+<div class="result-card">
+
+    <div class="result-card-header">
+
+        <div>
+
+            <h2>
+                + Skills to Learn
+            </h2>
+
+            <p>
+                Skills that can improve your readiness.
+            </p>
+
+        </div>
+
+        <span class="count-badge red">
+
+            {{ missing_skills|length }}
+
+        </span>
+
+    </div>
+
+
+
+    <div class="result-skills">
+
+
+        {% for skill in missing_skills %}
+
+        <div class="result-skill missing">
+
+            <span>
+                +
+            </span>
+
+            {{ skill }}
+
+        </div>
+
+        {% endfor %}
+
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+
+<!-- ================= RECOMMENDATION ================= -->
+
+<div class="recommendation-card">
+
+
+    <div class="recommendation-icon">
+
+        🚀
+
+    </div>
+
+
+    <div>
+
+        <h2>
+            Your Next Step
+        </h2>
+
+
+        {% if readiness >= 80 %}
+
+        <p>
+
+            Excellent! Your skill profile is already
+            strongly aligned with this career.
+            Focus on advanced projects and practical
+            experience to strengthen your profile.
+
+        </p>
+
+
+        {% elif readiness >= 50 %}
+
+        <p>
+
+            You're on the right track! Focus on the
+            missing skills above and build a few
+            practical projects to improve your
+            career readiness.
+
+        </p>
+
+
+        {% else %}
+
+        <p>
+
+            This is a great starting point. Focus on
+            learning the missing skills one by one,
+            starting with the fundamentals.
+
+        </p>
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= ACTION ================= -->
+
+<div class="result-actions">
+
+    <a href="/skills"
+       class="primary-button">
+
+        Analyze Another Career
+
+        <span>
+            →
+        </span>
+
+    </a>
+
+
+    <a href="/"
+       class="secondary-button">
+
+        Back to Home
+
+    </a>
+
+</div>
+
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+
+        <span>◆</span>
+
+        Skill Gap Analyzer
+
+    </div>
+
+
+    <p>
+        Student Career Development Platform
+    </p>
+
+
+    <div class="footer-line"></div>
+
+
+    <small>
+        © 2026 Skill Gap Analyzer. Academic Mini Project.
+    </small>
+
+</footer>
+
+
+</body>
+
+</html>
